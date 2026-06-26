@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fintech Study Hub 🎓 Learn Fintech like a 12-Year-Old</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <span class="logo-icon">🎓</span>
+                    <div>
+                        <h1>FinTech Hub</h1>
+                        <p>For Curious Minds</p>
+                    </div>
+                </div>
+                <button class="mobile-close" id="mobileCloseBtn">&times;</button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Lecture Notes</div>
+                <ul class="lecture-list" id="lectureList">
+                    <!-- Lecture list will be injected by JavaScript -->
+                </ul>
+                
+                <div class="nav-section-title">Reference</div>
+                <ul class="utility-list">
+                    <li class="nav-item" id="navGlossary" onclick="switchTab('glossary')">
+                        <span class="nav-icon">📖</span>
+                        <span class="nav-text">Interactive Glossary</span>
+                    </li>
+                    <li class="nav-item" id="navCheatSheet" onclick="switchTab('cheatsheet')">
+                        <span class="nav-icon">⚡</span>
+                        <span class="nav-text">Visual Cheat Sheet</span>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Topbar Header -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggleBtn">
+                        <span class="hamburger"></span>
+                    </button>
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="searchInput" placeholder="Search concepts (e.g. blockchain, UPI)..." oninput="handleSearch(this.value)">
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" title="Toggle Theme">
+                        <span class="theme-icon-dark">🌙</span>
+                        <span class="theme-icon-light">☀️</span>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Dashboard Content Container -->
+            <div class="content-body">
+                <!-- Welcome/Search Results Banner -->
+                <div id="searchResultsBanner" class="search-banner hidden">
+                    <h2>Search Results</h2>
+                    <p id="searchCount">Found 0 matches</p>
+                </div>
+
+                <!-- LECTURE NOTES VIEW -->
+                <section id="lectureView" class="view-section">
+                    <div class="lecture-header-card">
+                        <span class="lecture-badge" id="lectureBadge">Lecture 1</span>
+                        <h2 class="lecture-title-display" id="lectureTitleDisplay">Lecture Title</h2>
+                        <p class="lecture-desc-display" id="lectureDescDisplay">Lecture Description goes here.</p>
+                    </div>
+                    
+                    <div class="section-title">Key Concepts & Analogies</div>
+                    <div class="concept-grid" id="conceptGrid">
+                        <!-- Concepts cards injected by JS -->
+                    </div>
+                    
+                    <!-- Quiz Widget -->
+                    <div class="quiz-section-container">
+                        <div class="section-title">Check Your Understanding! 🧠</div>
+                        <div class="quiz-card" id="quizCard">
+                            <div class="quiz-q-num">Quick Quiz</div>
+                            <h3 class="quiz-question" id="quizQuestion">Question text?</h3>
+                            <div class="quiz-options" id="quizOptions">
+                                <!-- Option buttons injected by JS -->
+                            </div>
+                            <div class="quiz-feedback hidden" id="quizFeedback">
+                                <div class="feedback-title" id="feedbackTitle">Correct! 🎉</div>
+                                <p class="feedback-expl" id="feedbackExpl">Explanation goes here.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- GLOSSARY VIEW -->
+                <section id="glossaryView" class="view-section hidden">
+                    <div class="view-header">
+                        <h2>Interactive Glossary</h2>
+                        <p>Every tech term from all lectures, explained simply.</p>
+                    </div>
+                    
+                    <div class="glossary-alphabet-bar" id="alphabetBar">
+                        <!-- Letters injected by JS -->
+                    </div>
+                    
+                    <div class="glossary-list" id="glossaryList">
+                        <!-- Glossary terms injected by JS -->
+                    </div>
+                </section>
+                
+                <!-- CHEAT SHEET VIEW -->
+                <section id="cheatsheetView" class="view-section hidden">
+                    <div class="view-header">
+                        <h2>Visual Cheat Sheet ⚡</h2>
+                        <p>Quick side-by-side breakdowns of important fintech concepts.</p>
+                    </div>
+                    
+                    <div class="comparison-grid">
+                        <!-- Card 1: Traditional vs Fintech -->
+                        <div class="comparison-card">
+                            <h3>🏦 Traditional Banks vs. 📱 Fintech</h3>
+                            <div class="table-responsive">
+                                <table class="comp-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Feature</th>
+                                            <th>Traditional Banks</th>
+                                            <th>Fintech</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Speed</strong></td>
+                                            <td>Slow (requires branch visits, paper signatures, 2-3 day clearances)</td>
+                                            <td>Instant (done on your phone in seconds)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Cost</strong></td>
+                                            <td>High (paying for bank buildings, safes, staff salary raises fees)</td>
+                                            <td>Low/Free (runs on cloud software, cutting intermediate fees)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Hours</strong></td>
+                                            <td>9 AM to 4 PM (closed on holidays and Sundays)</td>
+                                            <td>24/7/365 (always open, always running)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Middlemen</strong></td>
+                                            <td>Many intermediaries (clearing houses, networks, brokers)</td>
+                                            <td>Direct (uses smart algorithms, cutting out the middlemen)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- Card 2: PoW vs PoS -->
+                        <div class="comparison-card">
+                            <h3>⛏️ Proof of Work vs. 🥩 Proof of Stake</h3>
+                            <div class="table-responsive">
+                                <table class="comp-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Feature</th>
+                                            <th>Proof of Work (PoW)</th>
+                                            <th>Proof of Stake (PoS)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>How it Decides</strong></td>
+                                            <td>A high-speed math sprint (computers race to solve puzzles)</td>
+                                            <td>A random raffle (odds are based on locked collateral/stake)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Energy Use</strong></td>
+                                            <td>Huge (consumes massive electricity running heavy hardware)</td>
+                                            <td>Extremely low (uses 99.9% less energy, runs on standard devices)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Rewards</strong></td>
+                                            <td>First miner to solve receives newly minted block coins</td>
+                                            <td>Chosen validator receives network transaction fees</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Cheating Penalty</strong></td>
+                                            <td>Wasted electricity and hardware time</td>
+                                            <td>Losing your staked collateral coins (slashed stake)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Debit vs Credit -->
+                        <div class="comparison-card">
+                            <h3>💳 Debit Cards vs. 💳 Credit Cards</h3>
+                            <div class="table-responsive">
+                                <table class="comp-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Feature</th>
+                                            <th>Debit Cards</th>
+                                            <th>Credit Cards</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Money Source</strong></td>
+                                            <td>Your own savings (directly pulled from your bank account)</td>
+                                            <td>Borrowed money (a bank loan up to a set credit limit)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Debt Risk</strong></td>
+                                            <td>Low (you can only spend what you actually have)</td>
+                                            <td>High (if not paid back at month-end, interest builds up)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Guarantees</strong></td>
+                                            <td>Standard bank guarantees</td>
+                                            <td>High buyer protection (reversals if seller scammed you)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
